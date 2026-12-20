@@ -129,6 +129,7 @@ def test_messages_as_dicts_and_json():
     mirror = Mirror()
     assert not mirror.is_copy_of({"type": "speak", "data": {"utterance": "hi"}, "context": {}})
     assert mirror.is_copy_of('{"type": "ovos.utterance.speak", "data": {"utterance": "hi"}, "context": {}}')
+    assert not mirror.is_copy_of(None)
 
 
 @pytest.mark.parametrize("bridge", [False, True])

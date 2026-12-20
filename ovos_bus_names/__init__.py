@@ -131,7 +131,8 @@ class Mirror:
             message = json.loads(message)
         if isinstance(message, dict):
             return self.is_copy(message.get("type"), message.get("data"), message.get("context"))
-        return self.is_copy(message.msg_type, message.data, message.context)
+        msg_type = getattr(message, "msg_type", None)     # None (a test's handler(None)): no copy
+        return msg_type is not None and self.is_copy(msg_type, message.data, message.context)
 
 
 def _once(handler, window):
