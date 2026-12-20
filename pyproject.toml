@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ovos-bus-names"
+version = "0.1.0a1"
+description = "Hear an OpenVoiceOS bus message under both its names – the Mycroft-era one and the new ovos.* one – and run once, on every release channel. Made for Emkay, works on any OpenVoiceOS"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.9"
+keywords = ["ovos", "openvoiceos", "emkay", "messagebus", "bus", "migration", "spec"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-bus-names"
+Issues = "https://github.com/emkay-voice/ovos-bus-names/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-bus-names/main/icon.png"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ovos_bus_names"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ovos_bus_names", "js", "tests", "README.md", "LICENSE", "icon.png"]
