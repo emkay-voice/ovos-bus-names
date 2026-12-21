@@ -1,0 +1,11 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+#
+# None of its own. ovos-bus-names is a library: on_both() and add_event_both() register the
+# caller's handler under a message's Mycroft-era name and its ovos.* name, and run it once.
+# The messages belong to the skill or plugin that uses it, and are in that repo's bus.yaml.
+# The names in MIGRATION_MAP are a table of OpenVoiceOS' renames, not messages it sends or hears.
+
+emits: {}
+
+listens: {}
